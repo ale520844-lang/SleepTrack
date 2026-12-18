@@ -48,7 +48,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SleepTrack-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: SleepTrack/SleepTrack/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
       - name: Upload AAB
@@ -56,5 +56,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SleepTrack-debug-aab
-          path: app/build/outputs/bundle/debug/*.aab
+          path: SleepTrack/SleepTrack/app/build/outputs/bundle/debug/*.aab
           if-no-files-found: error
