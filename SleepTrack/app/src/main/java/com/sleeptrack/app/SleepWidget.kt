@@ -31,7 +31,7 @@ class SleepWidget : GlanceAppWidget() {
         val list = SleepDb.get(context).dao().allOnce()
         val last = list.firstOrNull()
         val stats = weekStats(list)
-        provideContent { WidgetContent(last, stats) }
+        provideContent { WidgetContent(context, last, stats) }
     }
 }
 
@@ -40,10 +40,11 @@ class SleepWidgetReceiver : GlanceAppWidgetReceiver() {
 }
 
 @Composable
-private fun WidgetContent(last: SleepEntry?, stats: WeekStats) {
+private fun WidgetContent(context: Context, last: SleepEntry?, stats: WeekStats) {
     val white = ColorProvider(Color.White)
     val soft = ColorProvider(Color(0xFFB8BCD9))
     val gold = ColorProvider(Color(0xFFFFD54F))
+    val launchIntent = Intent(context, MainActivity::class.java)
 
     Column(
         modifier = GlanceModifier
@@ -51,7 +52,7 @@ private fun WidgetContent(last: SleepEntry?, stats: WeekStats) {
             .background(ColorProvider(Color(0xFF1B1F3B)))
             .cornerRadius(16.dp)
             .padding(12.dp)
-            .clickable(actionStartActivity(Intent(context, MainActivity::class.java))),
+            .clickable(actionStartActivity(launchIntent)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text("SleepTrack", style = TextStyle(color = gold, fontSize = 12.sp, fontWeight = FontWeight.Bold))
