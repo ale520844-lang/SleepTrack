@@ -1,6 +1,7 @@
 package com.sleeptrack.app
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -50,7 +51,7 @@ private fun WidgetContent(last: SleepEntry?, stats: WeekStats) {
             .background(ColorProvider(Color(0xFF1B1F3B)))
             .cornerRadius(16.dp)
             .padding(12.dp)
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(actionStartActivity(Intent(context, MainActivity::class.java))),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text("SleepTrack", style = TextStyle(color = gold, fontSize = 12.sp, fontWeight = FontWeight.Bold))
